@@ -173,7 +173,7 @@ function stepError(e, n, raw) {
  * One step.
  * @returns {Promise<any>} what an `eval` gave back, so a script can read the page and say so
  */
-async function runAction(page, raw, { timeout, cursor, baseUrl }) {
+export async function runAction(page, raw, { timeout, cursor, baseUrl }) {
   const { verb, arg } = parseAction(raw);
   switch (verb) {
     case "click":

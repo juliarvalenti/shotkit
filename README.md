@@ -123,6 +123,7 @@ speedup: 13.1x
 | `shot code <file>` | a syntax-highlighted code card |
 | `shot html <file\|->` | render an HTML document; with a page option (`--do`, `--wait`, `--full-page`) it opens the file as a page |
 | `shot video [route]` | record a short take — see **Video** |
+| `shot profile [route]` | time how long an interaction holds the page — see **Profile** |
 | `shot open` / `do` / `shoot` / `close` | drive a page held open — see **Navigation** |
 | `shot flows` | the project's committed flows — see **Flows** |
 | `shot warm` / `status` / `stop` / `serve` | the daemon |
@@ -323,6 +324,33 @@ own transitions included; `--capture shots` falls back to a screenshot loop.
 Whichever it is, a frame is written every 1/fps whether the page changed or not,
 so the file's timeline is wall-clock and a still stretch costs repeats of one
 JPEG.
+
+## Profile
+
+`shot profile` measures how long an interaction holds the page. The flows and
+`--do` steps bring it to where it starts, unmeasured. Then the `--measure` steps
+run, and the page counts as usable once `--until` is met and the main thread
+has gone 500 ms without a stall.
+
+```sh
+shot profile /room/a --base-url http://localhost:3000 \
+  --do "wait:[data-event-id]" \
+  --measure "click:a[href='/room/b']" --until "wait-url:**/room/b" \
+  --engine webkit --runs 5
+```
+
+A stall is any stretch over 50 ms when the page couldn't answer a click or a
+key. A timer in the page catches these the same way in every engine, so
+`--engine webkit` (Safari's, and a Tauri app's on macOS) reads like Chromium.
+Each run is a fresh page. The summary on stderr gives each run's time to usable
+and its stalls, with their medians over the runs.
+
+In Chromium, it also takes a CPU profile. Each run's `.cpuprofile` is saved to
+`.shotkit/`, which Chrome DevTools' Performance panel opens, and its path goes
+to stdout. The summary lists the functions with the most self time (`--top`).
+When the app serves source maps and `source-map-js` can be imported, those
+functions are named by their source file and line, not the minified chunk.
+`--json` prints every run in full.
 
 ## Sound
 

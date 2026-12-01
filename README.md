@@ -74,6 +74,7 @@ is optional:
     "mockProbe": "/api/health",
     "storage": { "onboarded": "1" }
   },
+  "browser": { "args": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
   "flows": "shotkit/flows",
   "setup": "signed-in",
   "backdrop": { "canvas": "scripts/canvas.js", "size": "1920x1080", "pixelated": false }
@@ -87,6 +88,7 @@ is optional:
 | `app.mockEnv` | extra environment for that script |
 | `app.mockHeader` / `app.mockProbe` | a response header (value `1`) on a route that proves a running dev server is the mock one; without it, any running dev server is attached to |
 | `app.storage` | localStorage every app capture (and `open`, `video`) starts with — a first-run dialog already dismissed, say; `--storage` still wins |
+| `browser.args` | extra Chromium flags for every browser shotkit launches, after its own (and `SHOTKIT_ARGS`, space-separated, for one machine). A WebGL app on a box with no GPU wants `["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]`, or its frames crawl |
 | `flows` | where the project's committed flows live (default `shotkit/flows`; see **Flows**) |
 | `setup` | a flow every app capture runs first (`--no-setup` skips it) |
 | `backdrop.canvas` | a canvas script for `--backdrop canvas` (see **The desktop**) |

@@ -219,8 +219,8 @@ every agent. A flow is a JSON file in `shotkit/flows/` (or wherever
 // shotkit/flows/task-drawer.json
 { "description": "A task open in the Memory panel drawer",
   "uses": ["signed-in"],
-  "route": "/room/checkout",
-  "do": ["click:Memory", "click:add-apple-pay", "wait-text:Reply in this thread"] }
+  "route": "/room/dependencies",
+  "do": ["click:Memory", "click:pin-strcase-utils", "wait-text:Reply in this thread"] }
 ```
 
 ```bash
@@ -236,7 +236,7 @@ A flow takes `description`, `uses`, `route`, `storage`, `do`, `viewport` and
 route, `--viewport` or `--theme` typed replaces the flow's. `"setup": "<flow>"`
 in the config runs that flow before every app capture; `--no-setup` skips it.
 A step that no longer resolves names the flow: `[shot] error: flow
-task-drawer, step 2, click:add-apple-pay: …`.
+task-drawer, step 2, click:pin-strcase-utils: …`.
 
 ## Signed in
 
@@ -262,7 +262,7 @@ A flow that needs a browser permission headless can't ask for, like a Copy
 button writing to the clipboard, gets it with `--grant` (repeatable):
 
 ```bash
-shot open /room/checkout --session c --grant clipboard-write --grant clipboard-read
+shot open /room/dependencies --session c --grant clipboard-write --grant clipboard-read
 shot do click:Copy image "eval:navigator.clipboard.read().then(i => i[0].types)" --session c
 ```
 
